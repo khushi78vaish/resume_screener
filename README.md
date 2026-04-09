@@ -2,21 +2,47 @@
 
 ## Overview
 
-The AI-Based Resume Screening and Candidate Ranking System is a web application that automates the process of screening resumes for a given job role. It uses Natural Language Processing (NLP) and Machine Learning (ML) techniques to extract skills and relevant information from resumes, compare them with job requirements, and rank candidates based on their suitability.
+This project is a full-stack web application that automates resume screening for a given job role. It extracts text from resumes, identifies relevant skills, compares them with job requirements, and generates a score to rank candidates.
 
-This project helps reduce manual effort in recruitment and provides faster, more accurate candidate shortlisting.
+---
+
+## Project Structure
+
+```bash
+resume-screener/
+│
+├── backend/
+│   ├── app.py              # Main Flask application
+│   ├── scorer.py           # Resume scoring logic
+│   ├── extractor.py        # Resume text & skill extraction
+│   ├── database.py         # Database operations
+│   ├── requirements.txt    # Dependencies
+│
+├── data/
+│   └── candidates.db       # SQLite database
+│
+├── uploads/                # Uploaded resumes
+│
+├── frontend/
+│   ├── index.html          # Main UI page
+│   ├── css/
+│   │   └── style.css       # Styling
+│   ├── js/
+│   │   └── main.js         # Frontend logic
+│
+└── README.md
+```
 
 ---
 
 ## Features
 
-* Upload resumes in PDF/DOC format
-* Extract text and candidate details
-* Detect relevant technical and soft skills
-* Compare resumes with job descriptions
-* Generate candidate match scores
-* Rank multiple candidates
-* Interactive dashboard for results
+* Upload resumes (PDF/DOC)
+* Extract text and skills
+* Match resumes with job roles
+* Score candidates
+* Store candidate data in database
+* Simple and interactive UI
 
 ---
 
@@ -32,69 +58,42 @@ This project helps reduce manual effort in recruitment and provides faster, more
 
 * Python (Flask)
 
-### Machine Learning / NLP
+### ML / NLP
 
 * scikit-learn
-* NLTK / spaCy
-* TF-IDF Vectorizer
+* TF-IDF
+* NLTK / spaCy (optional)
 
-### Resume Parsing
-
-* PyPDF2
-* python-docx
-
-### Database (Optional)
+### Database
 
 * SQLite
 
 ---
 
-## Project Structure
+## Installation & Setup
 
-```bash
-resume-screening-system/
-│
-├── static/                  # CSS, JS, images
-├── templates/               # HTML pages
-│   ├── index.html
-│   ├── result.html
-│
-├── uploads/                 # Uploaded resumes
-├── app.py                   # Flask main application
-├── resume_parser.py         # Resume text extraction
-├── skill_extractor.py       # Skill detection logic
-├── scorer.py                # Resume scoring logic
-├── requirements.txt         # Python dependencies
-├── database.db              # SQLite database (optional)
-└── README.md
-```
-
----
-
-## Installation and Setup
-
-### 1. Clone the Repository
+### 1. Clone Repository
 
 ```bash
 git clone <your-repo-link>
-cd resume-screening-system
+cd resume-screener
 ```
 
-### 2. Create Virtual Environment
+### 2. Setup Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate Virtual Environment
+### 3. Activate Environment
 
-#### Windows:
+**Windows:**
 
 ```bash
 venv\Scripts\activate
 ```
 
-#### Mac/Linux:
+**Mac/Linux:**
 
 ```bash
 source venv/bin/activate
@@ -103,58 +102,60 @@ source venv/bin/activate
 ### 4. Install Dependencies
 
 ```bash
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 ```
 
-### 5. Run the Application
+### 5. Run Backend Server
 
 ```bash
+cd backend
 python app.py
 ```
 
-### 6. Open in Browser
+### 6. Open Frontend
 
-```bash
-http://127.0.0.1:5000/
-```
+Open `frontend/index.html` in browser
 
 ---
 
 ## How It Works
 
-1. User uploads a resume.
-2. System extracts text from the file.
-3. Skills and keywords are identified.
-4. Resume is compared with the job description.
-5. Matching score is calculated.
-6. Results are displayed on dashboard.
+1. User uploads a resume via frontend.
+2. Backend receives file and stores it in `uploads/`.
+3. Text is extracted using extractor module.
+4. Skills are identified using keyword matching.
+5. Resume is compared with job role.
+6. Score is generated using scoring logic.
+7. Data is stored in SQLite database.
+8. Results are displayed to the user.
 
 ---
 
-## Sample Use Case
+## Example Workflow
 
-* HR uploads resumes for a Data Analyst role.
-* System checks for skills like Python, SQL, Excel, Power BI.
-* Candidates are scored and ranked automatically.
-
----
-
-## Future Enhancements
-
-* Support for LinkedIn profile import
-* Deep learning-based skill extraction
-* Email alerts for shortlisted candidates
-* Bias detection and fairness improvements
-* Cloud deployment
+* Upload resume for "Data Analyst" role
+* System checks for skills like Python, SQL, Excel
+* Generates score (e.g., 7/10)
+* Displays matched skills
 
 ---
 
-## Contributors
+## Future Improvements
 
-* Khushi Vaish
+* Add React frontend
+* Resume ranking dashboard
+* Upload multiple resumes
+* Graphical analytics (charts)
+* Deploy on cloud (AWS / GCP)
+
+---
+
+## Author
+
+**Khushi Vaish**
 
 ---
 
 ## License
 
-This project is for educational and academic purposes.
+This project is for academic purposes only.
