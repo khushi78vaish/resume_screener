@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalentLens — AI Resume Screener</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">TalentLens</span>
+        <span class="logo-tag">AI Screener</span>
+      </div>
+      <nav class="nav">
+        <a href="#upload-section" class="nav-link active">Screen</a>
+        <a href="#results-section" class="nav-link">Results</a>
+      </nav>
+    </div>
+    <div class="header-rule"></div>
+  </header>
+
+  <main class="main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-label">Intelligent Recruitment</div>
+      <h1 class="hero-title">
+        Find the<br />
+        <em>right talent</em><br />
+        faster.
+      </h1>
+      <p class="hero-sub">Upload resumes, define the role, let AI do the screening. Get ranked candidates in seconds.</p>
+    </section>
+
+    <!-- UPLOAD FORM -->
+    <section class="section" id="upload-section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2 class="section-title">Configure Screening</h2>
+      </div>
+
+      <div class="form-grid">
+        <!-- Job Description -->
+        <div class="form-card">
+          <label class="form-label">Job Description</label>
+          <p class="form-hint">Paste the full job description. The more detail, the better the match.</p>
+          <textarea id="jobDescription" class="jd-textarea" placeholder="e.g. We are looking for a Python developer with 3+ years of experience in Flask, REST APIs, machine learning, scikit-learn, and SQL databases..."></textarea>
+          <div class="char-count"><span id="charCount">0</span> characters</div>
+        </div>
+
+        <!-- Resume Upload -->
+        <div class="form-card">
+          <label class="form-label">Upload Resumes</label>
+          <p class="form-hint">Accepts PDF, DOCX, or TXT. Upload multiple files at once.</p>
+          <div class="drop-zone" id="dropZone">
+            <div class="drop-icon">⬆</div>
+            <div class="drop-text">Drop files here or <span class="drop-link">browse</span></div>
+            <div class="drop-formats">PDF · DOCX · TXT</div>
+            <input type="file" id="resumeFiles" multiple accept=".pdf,.doc,.docx,.txt" class="file-input" />
+          </div>
+          <div class="file-list" id="fileList"></div>
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <button class="btn-screen" id="screenBtn" onclick="screenResumes()">
+          <span class="btn-icon">◈</span>
+          <span>Run AI Screening</span>
+        </button>
+        <div class="status-msg" id="statusMsg"></div>
+      </div>
+    </section>
+
+    <!-- LOADER -->
+    <div class="loader-overlay" id="loaderOverlay">
+      <div class="loader-box">
+        <div class="loader-ring"></div>
+        <div class="loader-text">Analyzing resumes<span class="dots"></span></div>
+        <div class="loader-sub">Extracting skills · Scoring · Ranking</div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <section class="section" id="results-section" style="display:none">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Ranked Candidates</h2>
+        <div class="results-meta">
+          <span id="totalCount">0</span> candidates screened
+        </div>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="stats-row" id="statsRow"></div>
+
+      <!-- Candidate Cards -->
+      <div class="candidates-grid" id="candidatesGrid"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>TalentLens · AI Resume Screening System</span>
+    <span class="footer-dot">·</span>
+    <span>Built with Flask + scikit-learn + NLP</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
